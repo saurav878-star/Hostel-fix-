@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostelFix: Report it. Track it. Fix it.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B4A'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FF6B4A"/><path d="M9 17l5 5 9-11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>HostelFix</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">Menu</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#report">Report</a><a href="#track">Track</a><a href="#warden">Warden</a><a href="#staff">Staff</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="view">
+  <div class="hero"><div class="wrap hero-grid">
+    <div>
+      <h1><span>Report it.</span><span>Track it.</span><span>Fix it.</span></h1>
+      <p class="lead">Fan not working? Tap leaking? Log it once, see who is on it, and know the moment it is done. No more chasing the warden or the register.</p>
+      <div class="actions"><a class="btn btn-teal" href="#report">Report a Complaint</a><a class="btn btn-light" href="#track">Track Complaint</a></div>
+    </div>
+    <div class="hero-art"><aside class="ticket" id="heroTicket" aria-label="Example complaint"></aside><span class="float f1 badge s-pending">Pending</span><span class="float f2 badge s-inprogress">In Progress</span><span class="float f3 badge s-resolved">Resolved</span></div>
+  </div></div>
+  <div class="strip"><div class="wrap"><span>Electrical</span><span>Plumbing</span><span>Cleaning</span><span>Furniture</span><span>Internet/Wi-Fi</span><span>Other</span></div></div>
+
+
+  <div class="wrap block">
+    <h2>How HostelFix works</h2>
+    <ol class="steps">
+      <li><b>Report</b><span>The student fills a short form with room, category, priority and an optional photo.</span></li>
+      <li><b>Assign</b><span>The warden sees it on the dashboard and assigns the right maintenance person.</span></li>
+      <li><b>Repair</b><span>Staff post progress updates and mark the job complete when it is done.</span></li>
+      <li><b>Track</b><span>The student checks the complaint ID any time to see status and the latest update.</span></li>
+    </ol>
+  </div>
+
+  <div class="wrap block">
+    <div class="row-between"><h2>Complaint statistics</h2></div>
+    <div class="stats" id="stats"></div>
+    <div class="card cat-card" id="catBars"></div>
+  </div>
+</section>
+
+<section id="report" class="view wrap block narrow">
+  <h2>Report a complaint</h2>
+  <p class="muted">Fill in the details below. You will get a complaint ID to track progress.</p>
+  <form id="reportForm" class="card form">
+    <label>Student name<input name="name" required maxlength="60" autocomplete="off"></label>
+    <div class="two">
+      <label>Hostel name<input name="hostel" list="hostels" required maxlength="40" placeholder="e.g. Block A (Boys)"></label>
+      <label>Room number<input name="room" required maxlength="10" placeholder="e.g. 204"></label>
+    </div>
+    <datalist id="hostels"><option value="Block A (Boys)"><option value="Block B (Boys)"><option value="Block C (Girls)"><option value="Block D (Girls)"></datalist>
+    <div class="two">
+      <label>Issue category<select name="category" required><option value="">Select a category</option><option>Electrical</option><option>Plumbing</option><option>Cleaning</option><option>Furniture</option><option>Internet/Wi-Fi</option><option>Other</option></select></label>
+      <label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></label>
+    </div>
+    <label>Complaint description<textarea name="desc" rows="4" required maxlength="500" placeholder="Describe what is wrong and where."></textarea></label>
+    <label>Photo (optional)<input type="file" id="img" accept="image/*"></label>
+    <div id="preview" class="preview" hidden><img alt="Selected photo preview"><button type="button" class="link" id="rmImg">Remove photo</button></div>
+    <button class="btn btn-teal" type="submit">Submit complaint</button>
+  </form>
+  <div id="reportDone" class="card done" hidden>
+    <h3>Complaint submitted</h3>
+    <p>Your complaint ID is</p>
+    <div class="idbox"><code id="newId"></code><button class="link" id="copyId" type="button">Copy</button></div>
+    <p class="muted">Save this ID. You need it to track the status.</p>
+    <div class="actions"><a class="btn btn-teal" href="#track" id="goTrack">Track this complaint</a><button class="btn btn-ghost" id="again" type="button">Report another</button></div>
+  </div>
+</section>
+
+<section id="track" class="view wrap block narrow">
+  <h2>Track a complaint</h2>
+  <p class="muted">Enter the ID you received after submitting.</p>
+  <form id="trackForm" class="card inline-form"><input id="trackId" placeholder="e.g. HF-261210-4821" aria-label="Complaint ID" autocomplete="off"><button class="btn btn-teal" type="submit">Track</button></form>
+  <div class="chips" id="chips"></div>
+  <div id="trackResult"></div>
+</section>
+
+<section id="warden" class="view wrap block">
+  <div class="row-between"><div><h2>Warden dashboard</h2><p class="muted">Change status and assign staff. Students see changes in Track immediately.</p></div>
+  <select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+  <div class="stats" id="wStats"></div>
+  <div class="card table-wrap"><table id="wTable"></table></div>
+</section>
+
+<section id="staff" class="view wrap block narrow">
+  <h2>Maintenance staff panel</h2>
+  <label class="who">Viewing as<select id="staffSel"></select></label>
+  <div id="staffList"></div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap foot"><div><b>HostelFix</b><p>Report it. Track it. Fix it.</p></div><div class="right"><p>Built by Saurav</p><button class="link light" id="resetBtn" type="button">Reset data</button></div></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
